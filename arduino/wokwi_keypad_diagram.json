@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "Bus Tracker Keypad System",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-membrane-keypad",
+      "id": "keypad1",
+      "top": 0,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_wifi",
+      "top": 200,
+      "left": 500,
+      "attrs": { "color": "blue" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_success",
+      "top": 250,
+      "left": 500,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_error",
+      "top": 300,
+      "left": 500,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 200,
+      "left": 450,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 250,
+      "left": 450,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 300,
+      "left": 450,
+      "attrs": { "value": "220" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D14", "keypad1:R1", "red", [ "h0" ] ],
+    [ "esp:D27", "keypad1:R2", "orange", [ "h0" ] ],
+    [ "esp:D26", "keypad1:R3", "yellow", [ "h0" ] ],
+    [ "esp:D25", "keypad1:R4", "green", [ "h0" ] ],
+    [ "esp:D5", "keypad1:C1", "blue", [ "h0" ] ],
+    [ "esp:D17", "keypad1:C2", "purple", [ "h0" ] ],
+    [ "esp:D16", "keypad1:C3", "gray", [ "h0" ] ],
+    [ "esp:D4", "keypad1:C4", "white", [ "h0" ] ],
+    [ "esp:D2", "r1:1", "blue", [ "h0" ] ],
+    [ "r1:2", "led_wifi:A", "", [ "h0" ] ],
+    [ "led_wifi:C", "esp:GND.1", "black", [ "h0" ] ],
+    [ "esp:D18", "r2:1", "green", [ "h0" ] ],
+    [ "r2:2", "led_success:A", "", [ "h0" ] ],
+    [ "led_success:C", "esp:GND.1", "black", [ "h0" ] ],
+    [ "esp:D19", "r3:1", "red", [ "h0" ] ],
+    [ "r3:2", "led_error:A", "", [ "h0" ] ],
+    [ "led_error:C", "esp:GND.1", "black", [ "h0" ] ]
+  ]
+}

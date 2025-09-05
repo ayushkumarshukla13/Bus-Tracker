@@ -1,0 +1,17 @@
+Required Libraries for Wokwi:
+
+1. WiFi - Built-in ESP32 library
+2. HTTPClient - Built-in ESP32 library  
+3. SPI - Built-in Arduino library
+4. MFRC522 - by GithubCommunity
+5. ArduinoJson - by Benoit Blanchon
+
+Installation in Arduino IDE:
+- Tools > Manage Libraries
+- Search for "MFRC522" and install
+- Search for "ArduinoJson" and install
+
+For Wokwi:
+- Libraries are automatically included
+- Just upload the .ino file to Wokwi
+- Import the diagram.json file for circuit layout
